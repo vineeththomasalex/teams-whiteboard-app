@@ -1,0 +1,74 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/teams/v1.16/MicrosoftTeams.schema.json",
+  "manifestVersion": "1.16",
+  "version": "1.0.3",
+  "id": "bb6ce7ec-62b1-4506-9c28-1f8017b4834c",
+  "packageName": "com.vineeththomasalex.teamswhiteboard",
+  "developer": {
+    "name": "Vineeth Thomas Alex",
+    "websiteUrl": "https://github.com/vineeththomasalex",
+    "privacyUrl": "https://github.com/vineeththomasalex/teams-whiteboard-app/blob/main/PRIVACY.md",
+    "termsOfUseUrl": "https://github.com/vineeththomasalex/teams-whiteboard-app/blob/main/TERMS.md"
+  },
+  "icons": {
+    "color": "color.png",
+    "outline": "outline.png"
+  },
+  "name": {
+    "short": "Teams Whiteboard",
+    "full": "Private Canvas Gallery for Teams"
+  },
+  "description": {
+    "short": "Private meeting canvases with an organizer gallery",
+    "full": "Each meeting participant draws on a private canvas. The meeting organizer can request snapshots and arrange them in a gallery for group review."
+  },
+  "accentColor": "#FFFFFF",
+  "configurableTabs": [
+    {
+      "configurationUrl": "https://localhost:3000/config.html",
+      "canUpdateConfiguration": false,
+      "scopes": [
+          "groupchat",
+          "team"
+      ],
+      "context": [
+          "meetingSidePanel",
+          "meetingStage"
+      ]
+    }
+  ],
+  "permissions": [
+    "identity"
+  ],
+  "validDomains": [
+    "localhost:3000"
+  ],
+  "showLoadingIndicator": true,
+  "authorization": {
+      "permissions": {
+          "orgWide": [],
+          "resourceSpecific": [
+              {
+                  "name": "MeetingStage.Write.Chat",
+                  "type": "Delegated"
+              },
+              {
+                  "name": "OnlineMeeting.ReadBasic.Chat",
+                  "type": "Delegated"
+              },
+              {
+                  "name": "ChannelMeetingStage.Write.Group",
+                  "type": "Delegated"
+              },
+              {
+                  "name": "LiveShareSession.ReadWrite.Chat",
+                  "type": "Delegated"
+              },
+              {
+                  "name": "LiveShareSession.ReadWrite.Group",
+                  "type": "Delegated"
+              }
+          ]
+      }
+  }
+}
