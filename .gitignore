@@ -1,0 +1,14 @@
+node_modules/
+dist/
+teams-app-package/
+
+*.zip
+localhost*.pem
+localhost*.pfx
+
+.env
+.env.*
+!.env.example
+
+.DS_Store
+Thumbs.db

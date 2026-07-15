@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Configure Teams Whiteboard</title>
+    <script src="https://res.cdn.office.net/teams-js/2.16.0/js/MicrosoftTeams.min.js"></script>
+  </head>
+  <body>
+    <div style="padding: 20px; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;">
+      <h2>Configure Teams Whiteboard</h2>
+      <p>This adds the organizer dashboard and private participant canvases to the meeting.</p>
+      <p>Click Save to continue.</p>
+    </div>
+
+    <script>
+      microsoftTeams.app.initialize().then(() => {
+        microsoftTeams.pages.config.registerOnSaveHandler((saveEvent) => {
+          const baseUrl = "https://vineeththomasalex.github.io/teams-whiteboard-app";
+          microsoftTeams.pages.config.setConfig({
+            entityId: "private-whiteboard",
+            contentUrl: baseUrl + "/",
+            suggestedDisplayName: "Teams Whiteboard",
+            websiteUrl: baseUrl + "/"
+          });
+          saveEvent.notifySuccess();
+        });
+
+        microsoftTeams.pages.config.setValidityState(true);
+      });
+    </script>
+  </body>
+</html>
